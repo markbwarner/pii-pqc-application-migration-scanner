@@ -1,0 +1,11 @@
+# Inventory fixture only, not a production deployment.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-example
+spec:
+  template:
+    spec:
+      containers:
+        - name: php
+          image: php:8.4-fpm

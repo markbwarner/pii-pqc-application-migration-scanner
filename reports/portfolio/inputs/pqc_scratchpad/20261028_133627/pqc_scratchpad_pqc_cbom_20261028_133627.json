@@ -1,0 +1,2171 @@
+{
+  "bomFormat": "thales-phase2-cbom",
+  "specVersion": "1.0",
+  "metadata": {
+    "root_path": "C:\\Users\\t0185905\\git\\pqc_scratchpad",
+    "scan_domains": [
+      "pqc"
+    ]
+  },
+  "components": [
+    {
+      "name": "bytes",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\openssl_parse\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go",
+      "ecosystem": "go",
+      "version": "0.118.3",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go",
+      "ecosystem": "go",
+      "version": "0.123.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/auth",
+      "ecosystem": "go",
+      "version": "0.15.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/auth",
+      "ecosystem": "go",
+      "version": "0.18.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/auth/oauth2adapt",
+      "ecosystem": "go",
+      "version": "0.2.7",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/auth/oauth2adapt",
+      "ecosystem": "go",
+      "version": "0.2.8",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/compute/metadata",
+      "ecosystem": "go",
+      "version": "0.6.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/compute/metadata",
+      "ecosystem": "go",
+      "version": "0.9.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/iam",
+      "ecosystem": "go",
+      "version": "1.4.1",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/iam",
+      "ecosystem": "go",
+      "version": "1.5.3",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/kms",
+      "ecosystem": "go",
+      "version": "1.21.1",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": [
+        "KMS_OR_HSM_ASYMMETRIC"
+      ]
+    },
+    {
+      "name": "cloud.google.com/go/kms",
+      "ecosystem": "go",
+      "version": "1.26.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": [
+        "KMS_OR_HSM_ASYMMETRIC"
+      ]
+    },
+    {
+      "name": "cloud.google.com/go/kms/apiv1",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go"
+      ],
+      "related_categories": [
+        "KMS_OR_HSM_ASYMMETRIC"
+      ]
+    },
+    {
+      "name": "cloud.google.com/go/kms/apiv1/kmspb",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go"
+      ],
+      "related_categories": [
+        "KMS_OR_HSM_ASYMMETRIC"
+      ]
+    },
+    {
+      "name": "cloud.google.com/go/longrunning",
+      "ecosystem": "go",
+      "version": "0.6.5",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "cloud.google.com/go/longrunning",
+      "ecosystem": "go",
+      "version": "0.8.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "context",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/aes",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/cipher",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/mldsa",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/mlkem",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\openssl_parse\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/rand",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/rsa",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/sha1",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/sha256",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/sha3",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "crypto/x509",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": [
+        "CERTIFICATE_USAGE"
+      ]
+    },
+    {
+      "name": "crypto/x509/pkix",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\openssl_parse\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": [
+        "CERTIFICATE_USAGE"
+      ]
+    },
+    {
+      "name": "encoding/asn1",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\openssl_parse\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "encoding/base64",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\openssl_parse\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "encoding/hex",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "encoding/pem",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\openssl_parse\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "filippo.io/mldsa",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "filippo.io/mldsa",
+      "ecosystem": "go",
+      "version": "0.0.0-20260215214346-43d0283efc3e",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "flag",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "fmt",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\openssl_parse\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2",
+      "ecosystem": "go",
+      "version": "1.41.3",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/config",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/config",
+      "ecosystem": "go",
+      "version": "1.32.11",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/credentials",
+      "ecosystem": "go",
+      "version": "1.19.11",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+      "ecosystem": "go",
+      "version": "1.18.19",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
+      "ecosystem": "go",
+      "version": "1.4.19",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+      "ecosystem": "go",
+      "version": "2.7.19",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/internal/ini",
+      "ecosystem": "go",
+      "version": "1.8.5",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
+      "ecosystem": "go",
+      "version": "1.13.6",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+      "ecosystem": "go",
+      "version": "1.13.19",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/service/kms",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/service/kms",
+      "ecosystem": "go",
+      "version": "1.50.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/service/kms/types",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/service/signin",
+      "ecosystem": "go",
+      "version": "1.0.7",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/service/sso",
+      "ecosystem": "go",
+      "version": "1.30.12",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+      "ecosystem": "go",
+      "version": "1.35.16",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/aws-sdk-go-v2/service/sts",
+      "ecosystem": "go",
+      "version": "1.41.8",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/aws/smithy-go",
+      "ecosystem": "go",
+      "version": "1.24.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cenkalti/backoff/v4",
+      "ecosystem": "go",
+      "version": "4.2.1",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cenkalti/backoff/v4",
+      "ecosystem": "go",
+      "version": "4.3.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cespare/xxhash/v2",
+      "ecosystem": "go",
+      "version": "2.3.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cloudflare/circl",
+      "ecosystem": "go",
+      "version": "1.6.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cloudflare/circl",
+      "ecosystem": "go",
+      "version": "1.6.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cloudflare/circl",
+      "ecosystem": "go",
+      "version": "1.6.3",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\circl\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cloudflare/circl/kem/mlkem/mlkem768",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\circl\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cloudflare/circl/pki",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cloudflare/circl/sign/mldsa/mldsa44",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cloudflare/circl/sign/mldsa/mldsa65",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/cloudflare/circl/sign/slhdsa",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/davecgh/go-spew",
+      "ecosystem": "go",
+      "version": "1.1.2-0.20180830191138-d8f796af33cc",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/felixge/httpsnoop",
+      "ecosystem": "go",
+      "version": "1.0.4",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/go-jose/go-jose/v4",
+      "ecosystem": "go",
+      "version": "4.1.1",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": [
+        "JWT_OR_TOKEN_SIGNING"
+      ]
+    },
+    {
+      "name": "github.com/go-logr/logr",
+      "ecosystem": "go",
+      "version": "1.4.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/go-logr/logr",
+      "ecosystem": "go",
+      "version": "1.4.3",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/go-logr/stdr",
+      "ecosystem": "go",
+      "version": "1.2.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/google/certificate-transparency-go",
+      "ecosystem": "go",
+      "version": "1.3.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/google/go-tpm",
+      "ecosystem": "go",
+      "version": "0.9.8",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/google/go-tpm-tools",
+      "ecosystem": "go",
+      "version": "0.4.7",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/google/go-tpm-tools",
+      "ecosystem": "go",
+      "version": "0.4.9",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/google/go-tpm/tpm2",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/google/go-tpm/tpm2/transport",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/google/go-tpm/tpmutil",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/google/s2a-go",
+      "ecosystem": "go",
+      "version": "0.1.9",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/googleapis/enterprise-certificate-proxy",
+      "ecosystem": "go",
+      "version": "0.3.14",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/googleapis/enterprise-certificate-proxy",
+      "ecosystem": "go",
+      "version": "0.3.5",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/googleapis/gax-go/v2",
+      "ecosystem": "go",
+      "version": "2.14.1",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/googleapis/gax-go/v2",
+      "ecosystem": "go",
+      "version": "2.17.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/errwrap",
+      "ecosystem": "go",
+      "version": "1.1.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/go-cleanhttp",
+      "ecosystem": "go",
+      "version": "0.5.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/go-multierror",
+      "ecosystem": "go",
+      "version": "1.1.1",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/go-retryablehttp",
+      "ecosystem": "go",
+      "version": "0.7.8",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/go-rootcerts",
+      "ecosystem": "go",
+      "version": "1.0.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/go-secure-stdlib/parseutil",
+      "ecosystem": "go",
+      "version": "0.2.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/go-secure-stdlib/strutil",
+      "ecosystem": "go",
+      "version": "0.1.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/go-sockaddr",
+      "ecosystem": "go",
+      "version": "1.0.7",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/hcl",
+      "ecosystem": "go",
+      "version": "1.0.1-vault-7",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/hashicorp/vault/api",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go"
+      ],
+      "related_categories": [
+        "KMS_OR_HSM_ASYMMETRIC"
+      ]
+    },
+    {
+      "name": "github.com/hashicorp/vault/api",
+      "ecosystem": "go",
+      "version": "1.23.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": [
+        "KMS_OR_HSM_ASYMMETRIC"
+      ]
+    },
+    {
+      "name": "github.com/mitchellh/go-homedir",
+      "ecosystem": "go",
+      "version": "1.1.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/mitchellh/mapstructure",
+      "ecosystem": "go",
+      "version": "1.5.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/nickball/go-aes-key-wrap",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/nickball/go-aes-key-wrap",
+      "ecosystem": "go",
+      "version": "0.0.0-20170929221519-1c3aa3e4dfc5",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/NickBall/go-aes-key-wrap",
+      "ecosystem": "go",
+      "version": "0.0.0-20170929221519-1c3aa3e4dfc5",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/pmezard/go-difflib",
+      "ecosystem": "go",
+      "version": "1.0.1-0.20181226105442-5d4384ee4fb2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/ryanuber/go-glob",
+      "ecosystem": "go",
+      "version": "1.0.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/salrashid123/tpmrand",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/salrashid123/tpmrand",
+      "ecosystem": "go",
+      "version": "1.2.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/smallstep/certinfo",
+      "ecosystem": "go",
+      "version": "1.15.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "github.com/stretchr/testify",
+      "ecosystem": "go",
+      "version": "1.10.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/auto/sdk",
+      "ecosystem": "go",
+      "version": "1.1.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/auto/sdk",
+      "ecosystem": "go",
+      "version": "1.2.1",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc",
+      "ecosystem": "go",
+      "version": "0.59.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc",
+      "ecosystem": "go",
+      "version": "0.66.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "ecosystem": "go",
+      "version": "0.59.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "ecosystem": "go",
+      "version": "0.66.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel",
+      "ecosystem": "go",
+      "version": "1.34.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel",
+      "ecosystem": "go",
+      "version": "1.41.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/metric",
+      "ecosystem": "go",
+      "version": "1.34.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/metric",
+      "ecosystem": "go",
+      "version": "1.41.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/trace",
+      "ecosystem": "go",
+      "version": "1.34.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/trace",
+      "ecosystem": "go",
+      "version": "1.41.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/crypto",
+      "ecosystem": "go",
+      "version": "0.30.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/crypto",
+      "ecosystem": "go",
+      "version": "0.34.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\circl\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/crypto",
+      "ecosystem": "go",
+      "version": "0.36.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/crypto",
+      "ecosystem": "go",
+      "version": "0.41.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/crypto",
+      "ecosystem": "go",
+      "version": "0.45.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/crypto",
+      "ecosystem": "go",
+      "version": "0.46.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/crypto",
+      "ecosystem": "go",
+      "version": "0.47.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/crypto",
+      "ecosystem": "go",
+      "version": "0.48.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/crypto/hkdf",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/net",
+      "ecosystem": "go",
+      "version": "0.37.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/net",
+      "ecosystem": "go",
+      "version": "0.47.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/net",
+      "ecosystem": "go",
+      "version": "0.51.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/oauth2",
+      "ecosystem": "go",
+      "version": "0.27.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/oauth2",
+      "ecosystem": "go",
+      "version": "0.35.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/sync",
+      "ecosystem": "go",
+      "version": "0.12.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/sync",
+      "ecosystem": "go",
+      "version": "0.19.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/sys",
+      "ecosystem": "go",
+      "version": "0.28.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/sys",
+      "ecosystem": "go",
+      "version": "0.30.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\circl\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\go.mod",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/sys",
+      "ecosystem": "go",
+      "version": "0.31.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/sys",
+      "ecosystem": "go",
+      "version": "0.38.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/sys",
+      "ecosystem": "go",
+      "version": "0.40.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/sys",
+      "ecosystem": "go",
+      "version": "0.41.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/text",
+      "ecosystem": "go",
+      "version": "0.23.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/text",
+      "ecosystem": "go",
+      "version": "0.31.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/text",
+      "ecosystem": "go",
+      "version": "0.34.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/time",
+      "ecosystem": "go",
+      "version": "0.10.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/time",
+      "ecosystem": "go",
+      "version": "0.12.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "golang.org/x/time",
+      "ecosystem": "go",
+      "version": "0.14.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/api",
+      "ecosystem": "go",
+      "version": "0.224.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/api",
+      "ecosystem": "go",
+      "version": "0.269.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/genproto",
+      "ecosystem": "go",
+      "version": "0.0.0-20250303144028-a0af3efb3deb",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/genproto",
+      "ecosystem": "go",
+      "version": "0.0.0-20260226221140-a57be14db171",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/genproto/googleapis/api",
+      "ecosystem": "go",
+      "version": "0.0.0-20250303144028-a0af3efb3deb",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/genproto/googleapis/api",
+      "ecosystem": "go",
+      "version": "0.0.0-20260226221140-a57be14db171",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/genproto/googleapis/rpc",
+      "ecosystem": "go",
+      "version": "0.0.0-20250227231956-55c901821b1e",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/genproto/googleapis/rpc",
+      "ecosystem": "go",
+      "version": "0.0.0-20260226221140-a57be14db171",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/grpc",
+      "ecosystem": "go",
+      "version": "1.71.0",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/grpc",
+      "ecosystem": "go",
+      "version": "1.79.2",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/protobuf",
+      "ecosystem": "go",
+      "version": "1.36.11",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "google.golang.org/protobuf",
+      "ecosystem": "go",
+      "version": "1.36.5",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\go.mod"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "io",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "log",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\openssl_parse\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "math/big",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "net",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "os",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\aws_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\circl\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\seed_only\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\std_go\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\default\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\gcp_kms\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\openssl_parse\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\slhdsa\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "slices",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\tpm\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mldsa\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\mlkem\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "strconv",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\tpm\\getcap\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "strings",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mldsa\\vault\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "time",
+      "ecosystem": "go",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\baseline\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\draft-ietf-lamps-cms-kyber-13\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\issue_cert\\main.go",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\rfc9629\\main.go"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "asn1tools",
+      "ecosystem": "python",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\from_pem.py",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\to_pem.py"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "base64",
+      "ecosystem": "python",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\from_pem.py",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\to_pem.py"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "logging",
+      "ecosystem": "python",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\from_pem.py"
+      ],
+      "related_categories": [
+        "KMS_OR_HSM_ASYMMETRIC"
+      ]
+    },
+    {
+      "name": "oqs",
+      "ecosystem": "python",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\from_pem.py",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\to_pem.py"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "pem",
+      "ecosystem": "python",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\from_pem.py"
+      ],
+      "related_categories": []
+    },
+    {
+      "name": "sys",
+      "ecosystem": "python",
+      "version": "",
+      "type": "library",
+      "origin": "observed",
+      "source_files": [
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\from_pem.py",
+        "C:\\Users\\t0185905\\git\\pqc_scratchpad\\mlkem\\python\\to_pem.py"
+      ],
+      "related_categories": []
+    }
+  ]
+}

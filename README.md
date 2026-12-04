@@ -11,6 +11,44 @@ The scanner can run in three modes:
 - `--scan pqc`
 - `--scan pii,pqc`
 
+Whenever you generate a PQC or combined PII/PQC HTML report, the scanner also creates an interactive dashboard beside it. For example:
+
+```powershell
+python app.py C:\yourproject\sample_code --scan pqc --html-out C:\yourproject\reports\pqc-report.html
+```
+
+This creates `pqc-report.html` and `pqc-report_dashboard.html`. Use `--dashboard-out C:\yourproject\reports\pqc-dashboard.html` to choose a different PQC dashboard name. PII-only HTML scans create a PII dashboard beside the detailed report, named `<report-stem>_dashboard.html`. Combined scans also create a PII dashboard named `<report-stem>_pii_dashboard.html`.
+
+The dashboard works offline and provides ecosystem, file context, vendor/source family, category, and text filters, charts, and a paginated CBOM component inventory. The charts describe the entire scan; the filters apply to the component table. File contexts are derived from associated source files, and vendor families use the detailed report's heuristic classifier. Vendor totals in the detailed report count raw references; the dashboard lists unique components. When `--html-out` is supplied, the dashboard links to that report; keep their relative locations together when sharing them. Findings are indicators for review, not proof of runtime usage. Use different paths for the dashboard and detailed report.
+
+Each scan also inventories PHP deployment clues found in Composer requirements, Dockerfiles, and supported deployment configuration files. The console, JSON report, and detailed HTML report show the clue, source path, and line. This inventory is separate from PII/PQC counts. A declared version or image tag is not proof of the deployed version, web exposure, or vulnerability status; verify the running package and vendor backports.
+
+### Consolidated PQC portfolio dashboard
+
+Group exports from each repository and scan under `reports/portfolio/inputs/<repository>/<YYYYMMDD_HHMMSS>/`. Each run folder needs the three matching files produced by `deploy/run-pqc-full-assessment.bat` (or its `.sh` equivalent): `*_pqc_impact-summary_<timestamp>.json`, `*_pqc_file-reports_<timestamp>.json`, and `*_pqc_cbom_<timestamp>.json`. The folder timestamp must match the exports. Alternatively, use the names `impact-summary.json`, `file-reports.json`, and `cbom.json` inside a timestamped folder. Place the matching individual `*_dashboard.html` and detailed HTML report in that folder for drill-down: the portfolio links to the individual dashboard, which links to the detailed report. If only the detailed report is available, the portfolio links directly to it.
+
+From the project root, generate the offline dashboard with:
+
+```powershell
+deploy\run-pqc-portfolio-dashboard.bat
+```
+
+On macOS/Linux, run `sh deploy/run-pqc-portfolio-dashboard.sh`. Open `reports/portfolio/consolidated-dashboard.html`. Use `--input-dir` and `--output` to choose other locations. The dashboard defaults to the latest complete run per repository and provides historical selection, category totals, shared component comparisons, and warnings for incomplete runs. Runs with mismatched roots, timestamps, or counts are skipped. Identically named repositories should use distinct input folder names. Folder timestamps are local scan times; historical comparisons can also reflect scanner/rule or scope changes.
+
+### Consolidated PII portfolio dashboard
+
+The PII dashboard uses the same `reports/portfolio/inputs/<repository>/<YYYYMMDD_HHMMSS>/` tree as the PQC dashboard, but produces a separate `reports/portfolio/pii-consolidated-dashboard.html`.
+
+From the project root, follow these three steps for each repository:
+
+1. **Scan the repository.** For example, run `deploy\run-pii-full-assessment.bat sample_code` on Windows, or `sh deploy/run-pii-full-assessment.sh sample_code` on macOS/Linux. The scan writes timestamped JSON, a detailed HTML report, an individual HTML dashboard, and DBA planning SQL under `reports` by default.
+2. **Organize the run.** Create a folder such as `reports/portfolio/inputs/sample_code/20260722_135359/`, using the timestamp in the generated filenames. Place that same run's `*_pii_impact-summary_<timestamp>.json` and `*_pii_file-reports_<timestamp>.json` there. Also place its `*_pii-report_<timestamp>.html`, `*_pii-report_<timestamp>_dashboard.html`, and `*_pii_dba-planning_<timestamp>.sql` in the folder if you want links to the individual dashboard, detailed report, and DBA handoff. Repeat for other repositories or scan dates.
+3. **Build the consolidated dashboard.** Run `deploy\run-pii-portfolio-dashboard.bat` on Windows, or `sh deploy/run-pii-portfolio-dashboard.sh` on macOS/Linux. Open `reports/portfolio/pii-consolidated-dashboard.html`. Re-run this command after adding or updating scan exports.
+
+The two JSON files are required; alternatively, name them `pii-impact-summary.json` and `pii-file-reports.json` inside the timestamped folder. The HTML and SQL files are optional. The portfolio opens the individual dashboard, which links to the detailed report; if no individual dashboard exists, it links directly to the detailed report. Keep report and SQL names identifiable as PII and DBA respectively; ambiguous links are omitted.
+
+The dashboard generator accepts `--input-dir` and `--output` if needed. It uses the latest complete PII scan per repository by default; history, owners, complexity, categories, and probable tables are available for review. Owners and JDBC candidates are file-level or marker-based heuristics, not confirmed application changes. The dashboard checks timestamps, PII file counts and source paths; exports without a run identifier cannot be proven to originate from the same execution.
+
 `pii` remains the default so existing commands continue to work without modification.
 
 ## Core Capabilities
@@ -219,7 +257,9 @@ By default the helper scripts:
 
 - read sample custom patterns from `config/pii/examples/custom-patterns.example.json` for PII and combined runs
 - write timestamped output files under `reports`
-- use `sample_code` as the input corpus when you pass `sample_code` as the first argument
+- scan `<project-root>/sample_code` when you omit the input argument
+- resolve a relative input such as `sample_code` from your current directory first, then from the project root if needed
+- scan a fully qualified input path directly when you pass one, such as `E:\some\repo`
 
 If you prefer to run the scanner directly instead of using the scripts, the equivalent sample commands are shown later in this README and in [sample_code/README.md](E:\codex\work\migration\sample_code\README.md).
 

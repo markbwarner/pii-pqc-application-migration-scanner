@@ -186,5 +186,6 @@ class ScanReport:
     dependency_package_summary: Dict[str, int] = field(default_factory=dict)
     cbom_components: List[CbomComponent] = field(default_factory=list)
     imported_cbom_component_total: int = 0
+    php_deployment_inventory: dict = field(default_factory=dict)
     ai_summary: Optional[AiSummary] = None
     ai_recommendations: Optional[AiRecommendations] = None

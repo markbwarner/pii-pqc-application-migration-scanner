@@ -25,6 +25,7 @@ from .ownership import (
     extract_system_of_record_paths,
 )
 from .pqc import assess_pqc_posture, detect_pqc_findings, summarize_pqc_findings
+from .php_inventory import inspect_php_file, summarize_php_inventory
 
 GENERATED_REPORT_FILENAMES = {
     "pii-impact-report.json",
@@ -65,6 +66,12 @@ def scan_directory(
     files_scanned = 0
 
     source_files = sorted(_iter_source_files(root_path, excludes, excluded_paths))
+    php_clues = []
+    for path in root_path.rglob("*"):
+        if not path.is_file() or any(part in excludes for part in path.parts) or path.resolve() in excluded_paths:
+            continue
+        if path.name.lower().startswith("dockerfile") or path.name.lower() in {"containerfile", "caddyfile", ".htaccess", "composer.json"} or path.suffix.lower() in {".conf", ".ini", ".yaml", ".yml", ".json", ".xml"}:
+            php_clues.extend(inspect_php_file(path, _safe_read(path)))
     total_files = len(source_files)
     if progress_callback:
         progress_callback(
@@ -135,6 +142,7 @@ def scan_directory(
         dependency_package_summary=dependency_package_summary,
         cbom_components=cbom_components,
         imported_cbom_component_total=imported_cbom_component_total,
+        php_deployment_inventory=summarize_php_inventory(php_clues),
     )
 
 

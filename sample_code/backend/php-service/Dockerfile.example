@@ -1,0 +1,3 @@
+# Inventory fixture only; select and maintain an approved image for deployment.
+FROM php:8.4-fpm
+COPY src/ /var/www/html/

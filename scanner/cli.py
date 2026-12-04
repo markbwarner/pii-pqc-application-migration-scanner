@@ -67,6 +67,7 @@ def build_parser() -> argparse.ArgumentParser:
         dest="html_out",
         help="Optional path to write an HTML executive report.",
     )
+    parser.add_argument("--dashboard-out", help="Optional custom path for the interactive PQC dashboard; generated automatically beside PQC HTML reports.")
     parser.add_argument(
         "--cbom-out",
         dest="cbom_out",
@@ -198,6 +199,19 @@ def main() -> int:
     csv_file_reports_output_path = Path(args.csv_file_reports_out).resolve() if args.csv_file_reports_out else None
     sql_output_path = Path(args.sql_out).resolve() if args.sql_out else None
     html_output_path = Path(args.html_out).resolve() if args.html_out else None
+    dashboard_output_path = Path(args.dashboard_out).resolve() if args.dashboard_out else None
+    if not dashboard_output_path and html_output_path and "pqc" in scan_domains:
+        dashboard_output_path = html_output_path.with_name(f"{html_output_path.stem}_dashboard.html")
+    if dashboard_output_path and "pqc" not in scan_domains:
+        parser.error("--dashboard-out requires --scan pqc (or --scan pii,pqc)")
+    if dashboard_output_path and dashboard_output_path == html_output_path:
+        parser.error("--dashboard-out and --html-out must use different paths")
+    pii_dashboard_output_path = None
+    if html_output_path and "pii" in scan_domains:
+        suffix = "_pii_dashboard.html" if "pqc" in scan_domains else "_dashboard.html"
+        pii_dashboard_output_path = html_output_path.with_name(html_output_path.stem + suffix)
+        if pii_dashboard_output_path == dashboard_output_path:
+            parser.error("PQC and PII dashboard paths must be different")
     cbom_output_path = Path(args.cbom_out).resolve() if args.cbom_out else None
     cbom_input_path = Path(args.cbom_in).resolve() if args.cbom_in else None
     ai_summary_output_path = Path(args.ai_summary_out).resolve() if args.ai_summary_out else None
@@ -226,6 +240,8 @@ def main() -> int:
                 csv_file_reports_output_path,
                 sql_output_path,
                 html_output_path,
+                dashboard_output_path,
+                pii_dashboard_output_path,
                 cbom_output_path,
                 ai_summary_output_path,
                 ai_recommendations_output_path,
@@ -280,6 +296,14 @@ def main() -> int:
         write_dba_planning_sql(report, sql_output_path)
     if args.html_out:
         write_html_report(report, html_output_path)
+    if dashboard_output_path:
+        from .pqc_dashboard import write_pqc_dashboard
+        write_pqc_dashboard(report, dashboard_output_path, html_output_path)
+        print(f"PQC dashboard: {dashboard_output_path}")
+    if pii_dashboard_output_path:
+        from .pii_dashboard import write_pii_dashboard
+        write_pii_dashboard(report, pii_dashboard_output_path, html_output_path)
+        print(f"PII dashboard: {pii_dashboard_output_path}")
     if args.cbom_out:
         write_cbom_file(cbom_output_path, report)
     if args.ai_summary_out and report.ai_summary:

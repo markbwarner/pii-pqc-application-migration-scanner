@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Migration Scanner Report - PQC</title>
+<style>
+
+body {
+  margin: 0;
+  background: #f4f1ea;
+  color: #1f2430;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+.page {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+h1, h2, h3 {
+  color: #11233b;
+}
+.lede {
+  margin-bottom: 24px;
+}
+.stats, .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  align-items: start;
+}
+.grid > * {
+  min-width: 0;
+}
+.stat-card, .panel {
+  background: #fffdf8;
+  border: 1px solid #d9cdb8;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 22px rgba(17, 35, 59, 0.06);
+}
+.panel {
+  overflow: hidden;
+}
+.markdown-panel {
+  white-space: normal;
+  line-height: 1.55;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.stacked-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stacked-section-divider {
+  border-top: 1px solid #e5d9c7;
+  padding-top: 12px;
+}
+.stacked-section h3 {
+  margin: 0 0 10px;
+}
+.stat-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7b6f60;
+}
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+section {
+  margin-top: 24px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffdf8;
+  border: 1px solid #d9cdb8;
+  border-radius: 14px;
+  overflow: hidden;
+  table-layout: fixed;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eadfcd;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+th {
+  background: #efe6d6;
+  color: #31445c;
+  font-size: 13px;
+}
+tr:nth-child(even) td {
+  background: #fcf8f1;
+}
+code {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.badge-low { background: #d6f0d8; color: #22543d; }
+.badge-medium { background: #fef0c7; color: #92400e; }
+.badge-high { background: #ffd5d5; color: #9b1c1c; }
+.table-note {
+  margin: 0 0 12px;
+  color: #5e5a52;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.custom-family-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #d9eef9;
+  border: 1px solid #8fbfd4;
+  color: #174a63;
+  font-weight: 700;
+}
+.pqc-capable-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.pqc-capable-tag-nist_current {
+  background: #d7f4df;
+  border: 1px solid #84c49a;
+  color: #1f5f36;
+}
+.pqc-capable-tag-approved_specialized,
+.pqc-capable-tag-alias_or_legacy_name {
+  background: #fef0c7;
+  border: 1px solid #d9a441;
+  color: #8a5a00;
+}
+.pqc-capable-tag-experimental_or_watchlist {
+  background: #dde6f7;
+  border: 1px solid #98acd6;
+  color: #29456f;
+}
+.pqc-capable-row-nist_current td:first-child {
+  border-left: 4px solid #84c49a;
+}
+.pqc-capable-row-approved_specialized td:first-child,
+.pqc-capable-row-alias_or_legacy_name td:first-child {
+  border-left: 4px solid #d9a441;
+}
+.pqc-capable-row-experimental_or_watchlist td:first-child {
+  border-left: 4px solid #98acd6;
+}
+.file-findings-wrap table {
+  table-layout: fixed;
+}
+.file-findings-table th:nth-child(1),
+.file-findings-table td:nth-child(1) {
+  width: 16%;
+}
+.file-findings-table th:nth-child(2),
+.file-findings-table td:nth-child(2) {
+  width: 6%;
+}
+.file-findings-table th:nth-child(3),
+.file-findings-table td:nth-child(3) {
+  width: 9%;
+}
+.file-findings-table th:nth-child(4),
+.file-findings-table td:nth-child(4) {
+  width: 9%;
+}
+.file-findings-table th:nth-child(5),
+.file-findings-table td:nth-child(5) {
+  width: 8%;
+}
+.file-findings-table th:nth-child(6),
+.file-findings-table td:nth-child(6),
+.file-findings-table th:nth-child(7),
+.file-findings-table td:nth-child(7),
+.file-findings-table th:nth-child(8),
+.file-findings-table td:nth-child(8) {
+  width: 4%;
+  text-align: center;
+}
+.file-findings-table th:nth-child(9),
+.file-findings-table td:nth-child(9) {
+  width: 10%;
+}
+.file-findings-table th:nth-child(10),
+.file-findings-table td:nth-child(10) {
+  width: 30%;
+}
+.file-findings-table td:nth-child(1),
+.file-findings-table td:nth-child(9),
+.file-findings-table td:nth-child(10) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.file-findings-table td:nth-child(10) {
+  line-height: 1.45;
+}
+.summary-grid-equal {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+.pii-file-findings-wrap table {
+  table-layout: fixed;
+}
+.pii-file-findings-table th:nth-child(1),
+.pii-file-findings-table td:nth-child(1) {
+  width: 22%;
+}
+.pii-file-findings-table th:nth-child(2),
+.pii-file-findings-table td:nth-child(2),
+.pii-file-findings-table th:nth-child(3),
+.pii-file-findings-table td:nth-child(3) {
+  width: 7%;
+}
+.pii-file-findings-table th:nth-child(4),
+.pii-file-findings-table td:nth-child(4) {
+  width: 5%;
+  text-align: center;
+}
+.pii-file-findings-table th:nth-child(5),
+.pii-file-findings-table td:nth-child(5) {
+  width: 13%;
+}
+.pii-file-findings-table th:nth-child(6),
+.pii-file-findings-table td:nth-child(6) {
+  width: 11%;
+}
+.pii-file-findings-table th:nth-child(7),
+.pii-file-findings-table td:nth-child(7) {
+  width: 12%;
+}
+.pii-file-findings-table th:nth-child(8),
+.pii-file-findings-table td:nth-child(8) {
+  width: 6%;
+  text-align: center;
+}
+.pii-file-findings-table th:nth-child(9),
+.pii-file-findings-table td:nth-child(9) {
+  width: 17%;
+  line-height: 1.45;
+}
+@media (max-width: 720px) {
+  .page { padding: 20px 12px 40px; }
+  .grid { grid-template-columns: 1fr; }
+  th, td { padding: 10px; }
+}
+
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Migration Scanner Report - PQC</h1>
+<p class="lede">Root path: <code>C:\Users\t0185905\git\pqc_scratchpad</code></p>
+<p class="lede">Reference glossary: <a href="E:/codex/work/migration/docs/pqc/pqc-report-metrics-and-glossary.md">E:\codex\work\migration\docs\pqc\pqc-report-metrics-and-glossary.md</a></p>
+<section><div class="stats"><section class="stat-card"><div class="stat-label">Scan domains</div><div class="stat-value">pqc</div></section><section class="stat-card"><div class="stat-label">Files scanned</div><div class="stat-value">43</div></section><section class="stat-card"><div class="stat-label">Files with findings</div><div class="stat-value">34</div></section><section class="stat-card"><div class="stat-label">Dependency refs</div><div class="stat-value">399</div></section><section class="stat-card"><div class="stat-label">CBOM components</div><div class="stat-value">174</div></section><section class="stat-card"><div class="stat-label">Files with PQC</div><div class="stat-value">34</div></section><section class="stat-card"><div class="stat-label">Total PQC findings</div><div class="stat-value">724</div></section><section class="stat-card"><div class="stat-label">PQC change targets</div><div class="stat-value">27</div></section></div></section>
+<section>
+<h2>How To Read These Metrics</h2>
+<div class="panel markdown-panel">
+<p>This legend explains what the top summary cards count, whether each number is unique or raw, and how the totals roll up from the tables below.</p>
+<table><thead><tr><th>Metric</th><th>Definition</th><th>How this report's value is derived</th></tr></thead><tbody>
+<tr><td><code>Files scanned</code></td><td>Total files included in the scan scope.</td><td>This report scanned <strong>43</strong> files under <code>C:\Users\t0185905\git\pqc_scratchpad</code>.</td></tr>
+<tr><td><code>Files with findings</code></td><td>Files where at least one PQC-related finding was detected.</td><td><strong>34</strong> files had one or more PQC findings.</td></tr>
+<tr><td><code>Dependency refs</code></td><td>Total dependency-reference observations collected across source files and manifests. This is a raw reference count, not a unique-component count, so the same package can contribute more than once if it appears in multiple files or forms.</td><td>The value <strong>399</strong> comes from the report's dependency enrichment total (<code>dependency_reference_total</code>). It also matches the sum of the <code>Deps</code> column in the file findings table: <strong>372</strong>.</td></tr>
+<tr><td><code>CBOM components</code></td><td>Total distinct observed software components included in the component inventory enrichment across ecosystems such as JVM, .NET, npm, Go, and Python.</td><td>The value <strong>174</strong> is a unique-component count. The unique ecosystem tables below roll it up as <code>go 168 + python 6</code>.</td></tr>
+<tr><td><code>Observed Unique CBOM By Ecosystem</code></td><td>A deduplicated grouping of the observed CBOM component inventory by ecosystem.</td><td>Each component is counted once. The current report rolls the same <strong>174</strong> unique CBOM components up as <code>go 168 + python 6</code>.</td></tr>
+<tr><td><code>Observed CBOM By Vendor / Source Family</code></td><td>A heuristic grouping of raw dependency-reference observations into product, vendor, framework, or crypto-source families defined in the vendor-family config catalog.</td><td>This is a raw reference count, not a unique-component count. The same dependency can contribute more than once if it appears in multiple files or forms. The current report rolls up to <code>Other / General 286 + JWT / Identity 6 + Certificate / PKI 23 + Language Runtime Crypto 49 + GCP Cloud KMS 6 + HashiCorp Vault 2</code> using configured families such as <code>Spring, Microsoft Platform, Java Persistence / SQL, Go Standard Library, Java Core IO, Thales Luna HSM, Oracle GoldenGate, Custom Your Wrapper</code>.</td></tr>
+<tr><td><code>Files with PQC</code></td><td>Files with one or more PQC indicators. In this report this is effectively the same as files with findings.</td><td>The value is <strong>34</strong>, matching the files that appear with PQC findings in the file table below.</td></tr>
+<tr><td><code>Total PQC findings</code></td><td>Total number of PQC findings across all scanned files, including repeated findings by category inside the same file.</td><td>The value <strong>724</strong> is the aggregate of all category-level PQC detections across the PQC-positive files.</td></tr>
+<tr><td><code>PQC change targets</code></td><td>Files that look like likely implementation or migration owners rather than reference-only mentions. These are the files with actionable recommended changes.</td><td>The value <strong>27</strong> comes from the actionable PQC files whose recommended actions are <code>review_pqc_dependency_and_kms</code> = 24, <code>review_pqc_application_signing</code> = 2, <code>review_pqc_certificate_lifecycle</code> = 1. The remaining <strong>7</strong> PQC-positive files are reference-only.</td></tr>
+<tr><td><code>Dependency refs</code> vs <code>CBOM components</code></td><td>These metrics answer different questions. Dependency refs count all observed references. CBOM components count distinct observed components.</td><td>That is why <strong>Dependency refs = 399</strong> is larger than <strong>CBOM components = 174</strong> in this report.</td></tr>
+</tbody></table>
+</div>
+</section>
+<section>
+<h2>Dependency And CBOM Summary</h2>
+<div class="grid">
+<section class="panel">
+<h3>Top Dependency References</h3>
+<div class="table-wrap">
+<table><thead><tr><th>Package</th><th>Count</th><th>Meaning</th><th>Why It Matters</th></tr></thead><tbody>
+<tr><td><code>crypto/x509/pkix</code></td><td>16</td><td>Certificate-related API or library for working with X.509 certificates or trust chains.</td><td>May indicate certificate lifecycle, trust-chain, keystore, or mTLS work that needs post-quantum planning.</td></tr>
+<tr><td><code>crypto/x509</code></td><td>4</td><td>Certificate-related API or library for working with X.509 certificates or trust chains.</td><td>May indicate certificate lifecycle, trust-chain, keystore, or mTLS work that needs post-quantum planning.</td></tr>
+<tr><td><code>cloud.google.com/go/kms</code></td><td>2</td><td>Key-management service client or dependency used for managed key operations.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td></tr>
+<tr><td><code>cloud.google.com/go/kms/apiv1</code></td><td>2</td><td>Google Cloud KMS client library for managed key operations.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td></tr>
+<tr><td><code>cloud.google.com/go/kms/apiv1/kmspb</code></td><td>2</td><td>Key-management service client or dependency used for managed key operations.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td></tr>
+<tr><td><code>github.com/hashicorp/vault/api</code></td><td>2</td><td>HashiCorp Vault Go API client used to authenticate, call transit encryption or signing endpoints, and access managed secrets or key material.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td></tr>
+<tr><td><code>github.com/go-jose/go-jose/v4</code></td><td>1</td><td>Observed package, module, or API reference.</td><td>May indicate token-signing or token-validation logic that will need algorithm and key-strategy review for PQC migration.</td></tr>
+<tr><td><code>logging</code></td><td>1</td><td>Observed package, module, or API reference.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="panel stacked-panel">
+<div class="stacked-section">
+<h3>Observed Unique CBOM By Ecosystem</h3>
+
+<div class="table-wrap">
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>go</td><td>168</td></tr>
+<tr><td>python</td><td>6</td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="stacked-section stacked-section-divider">
+<h3>Observed CBOM By Vendor / Source Family</h3>
+<p class="table-note"><strong>Note:</strong> Families that start with <code>Custom</code> represent company-built wrappers, internal service endpoints, or abstraction layers layered on top of vendor APIs rather than the vendor's core SDK or platform package names.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Other / General</td><td>286</td></tr>
+<tr><td>Language Runtime Crypto</td><td>49</td></tr>
+<tr><td>Certificate / PKI</td><td>23</td></tr>
+<tr><td>GCP Cloud KMS</td><td>6</td></tr>
+<tr><td>JWT / Identity</td><td>6</td></tr>
+<tr><td>HashiCorp Vault</td><td>2</td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="stacked-section stacked-section-divider">
+<h3>Top Remaining Other / General References</h3>
+
+<div class="table-wrap">
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>fmt</td><td>19</td></tr>
+<tr><td>encoding/asn1</td><td>17</td></tr>
+<tr><td>log</td><td>17</td></tr>
+<tr><td>encoding/pem</td><td>16</td></tr>
+<tr><td>flag</td><td>16</td></tr>
+<tr><td>encoding/base64</td><td>15</td></tr>
+<tr><td>os</td><td>15</td></tr>
+<tr><td>filippo.io/mldsa</td><td>9</td></tr>
+</tbody></table>
+</div>
+</div>
+</section>
+</div>
+<section class="panel">
+<h3>Observed CBOM Components: go (168)</h3>
+<div class="table-wrap">
+<table><thead><tr><th>Component</th><th>Version</th><th>Categories</th><th>Meaning</th><th>Why It Matters</th><th>Origin</th><th>Source Files</th></tr></thead><tbody>
+<tr><td><code>bytes</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>cloud.google.com/go</code></td><td>0.118.3</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go</code></td><td>0.123.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/auth</code></td><td>0.15.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/auth</code></td><td>0.18.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/auth/oauth2adapt</code></td><td>0.2.7</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/auth/oauth2adapt</code></td><td>0.2.8</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/compute/metadata</code></td><td>0.6.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/compute/metadata</code></td><td>0.9.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/iam</code></td><td>1.4.1</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/iam</code></td><td>1.5.3</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/kms</code></td><td>1.21.1</td><td>KMS_OR_HSM_ASYMMETRIC</td><td>Key-management service client or dependency used for managed key operations.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/kms</code></td><td>1.26.0</td><td>KMS_OR_HSM_ASYMMETRIC</td><td>Key-management service client or dependency used for managed key operations.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/kms/apiv1</code></td><td></td><td>KMS_OR_HSM_ASYMMETRIC</td><td>Google Cloud KMS client library for managed key operations.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>cloud.google.com/go/kms/apiv1/kmspb</code></td><td></td><td>KMS_OR_HSM_ASYMMETRIC</td><td>Key-management service client or dependency used for managed key operations.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>cloud.google.com/go/longrunning</code></td><td>0.6.5</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>cloud.google.com/go/longrunning</code></td><td>0.8.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>context</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>3</td></tr>
+<tr><td><code>crypto</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>crypto/aes</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>3</td></tr>
+<tr><td><code>crypto/cipher</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>3</td></tr>
+<tr><td><code>crypto/mldsa</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>crypto/mlkem</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>8</td></tr>
+<tr><td><code>crypto/rand</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>9</td></tr>
+<tr><td><code>crypto/rsa</code></td><td></td><td></td><td>RSA-related API or key type that may indicate quantum-vulnerable asymmetric cryptography.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>crypto/sha1</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>3</td></tr>
+<tr><td><code>crypto/sha256</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>crypto/sha3</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>crypto/x509</code></td><td></td><td>CERTIFICATE_USAGE</td><td>Certificate-related API or library for working with X.509 certificates or trust chains.</td><td>May indicate certificate lifecycle, trust-chain, keystore, or mTLS work that needs post-quantum planning.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>crypto/x509/pkix</code></td><td></td><td>CERTIFICATE_USAGE</td><td>Certificate-related API or library for working with X.509 certificates or trust chains.</td><td>May indicate certificate lifecycle, trust-chain, keystore, or mTLS work that needs post-quantum planning.</td><td>observed</td><td>16</td></tr>
+<tr><td><code>encoding/asn1</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>17</td></tr>
+<tr><td><code>encoding/base64</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>15</td></tr>
+<tr><td><code>encoding/hex</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>8</td></tr>
+<tr><td><code>encoding/pem</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>16</td></tr>
+<tr><td><code>filippo.io/mldsa</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>filippo.io/mldsa</code></td><td>0.0.0-20260215214346-43d0283efc3e</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>5</td></tr>
+<tr><td><code>flag</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>16</td></tr>
+<tr><td><code>fmt</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>19</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2</code></td><td>1.41.3</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/config</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/config</code></td><td>1.32.11</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/credentials</code></td><td>1.19.11</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/feature/ec2/imds</code></td><td>1.18.19</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/internal/configsources</code></td><td>1.4.19</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/internal/endpoints/v2</code></td><td>2.7.19</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/internal/ini</code></td><td>1.8.5</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding</code></td><td>1.13.6</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/service/internal/presigned-url</code></td><td>1.13.19</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/service/kms</code></td><td></td><td></td><td>Key-management service client or dependency used for managed key operations.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/service/kms</code></td><td>1.50.2</td><td></td><td>Key-management service client or dependency used for managed key operations.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/service/kms/types</code></td><td></td><td></td><td>Key-management service client or dependency used for managed key operations.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/service/signin</code></td><td>1.0.7</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/service/sso</code></td><td>1.30.12</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/service/ssooidc</code></td><td>1.35.16</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/aws-sdk-go-v2/service/sts</code></td><td>1.41.8</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/aws/smithy-go</code></td><td>1.24.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/cenkalti/backoff/v4</code></td><td>4.2.1</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/cenkalti/backoff/v4</code></td><td>4.3.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/cespare/xxhash/v2</code></td><td>2.3.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/cloudflare/circl</code></td><td>1.6.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/cloudflare/circl</code></td><td>1.6.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>3</td></tr>
+<tr><td><code>github.com/cloudflare/circl</code></td><td>1.6.3</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/cloudflare/circl/kem/mlkem/mlkem768</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/cloudflare/circl/pki</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>github.com/cloudflare/circl/sign/mldsa/mldsa44</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/cloudflare/circl/sign/mldsa/mldsa65</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/cloudflare/circl/sign/slhdsa</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/davecgh/go-spew</code></td><td>1.1.2-0.20180830191138-d8f796af33cc</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/felixge/httpsnoop</code></td><td>1.0.4</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>github.com/go-jose/go-jose/v4</code></td><td>4.1.1</td><td>JWT_OR_TOKEN_SIGNING</td><td>Go package or module observed in code or manifests.</td><td>May indicate token-signing or token-validation logic that will need algorithm and key-strategy review for PQC migration.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/go-logr/logr</code></td><td>1.4.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/go-logr/logr</code></td><td>1.4.3</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/go-logr/stdr</code></td><td>1.2.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>github.com/google/certificate-transparency-go</code></td><td>1.3.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/google/go-tpm</code></td><td>0.9.8</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>github.com/google/go-tpm-tools</code></td><td>0.4.7</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/google/go-tpm-tools</code></td><td>0.4.9</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/google/go-tpm/tpm2</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>3</td></tr>
+<tr><td><code>github.com/google/go-tpm/tpm2/transport</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>3</td></tr>
+<tr><td><code>github.com/google/go-tpm/tpmutil</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>github.com/google/s2a-go</code></td><td>0.1.9</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>github.com/googleapis/enterprise-certificate-proxy</code></td><td>0.3.14</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/googleapis/enterprise-certificate-proxy</code></td><td>0.3.5</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/googleapis/gax-go/v2</code></td><td>2.14.1</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/googleapis/gax-go/v2</code></td><td>2.17.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/errwrap</code></td><td>1.1.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/go-cleanhttp</code></td><td>0.5.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/go-multierror</code></td><td>1.1.1</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/go-retryablehttp</code></td><td>0.7.8</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/go-rootcerts</code></td><td>1.0.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/go-secure-stdlib/parseutil</code></td><td>0.2.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/go-secure-stdlib/strutil</code></td><td>0.1.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/go-sockaddr</code></td><td>1.0.7</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/hcl</code></td><td>1.0.1-vault-7</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/vault/api</code></td><td></td><td>KMS_OR_HSM_ASYMMETRIC</td><td>HashiCorp Vault Go API client used to authenticate, call transit encryption or signing endpoints, and access managed secrets or key material.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/hashicorp/vault/api</code></td><td>1.23.0</td><td>KMS_OR_HSM_ASYMMETRIC</td><td>HashiCorp Vault Go API client used to authenticate, call transit encryption or signing endpoints, and access managed secrets or key material.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/mitchellh/go-homedir</code></td><td>1.1.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/mitchellh/mapstructure</code></td><td>1.5.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/nickball/go-aes-key-wrap</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>github.com/nickball/go-aes-key-wrap</code></td><td>0.0.0-20170929221519-1c3aa3e4dfc5</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/NickBall/go-aes-key-wrap</code></td><td>0.0.0-20170929221519-1c3aa3e4dfc5</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/pmezard/go-difflib</code></td><td>1.0.1-0.20181226105442-5d4384ee4fb2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/ryanuber/go-glob</code></td><td>1.0.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/salrashid123/tpmrand</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/salrashid123/tpmrand</code></td><td>1.2.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/smallstep/certinfo</code></td><td>1.15.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>github.com/stretchr/testify</code></td><td>1.10.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/auto/sdk</code></td><td>1.1.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/auto/sdk</code></td><td>1.2.1</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc</code></td><td>0.59.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc</code></td><td>0.66.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp</code></td><td>0.59.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp</code></td><td>0.66.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/otel</code></td><td>1.34.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/otel</code></td><td>1.41.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/otel/metric</code></td><td>1.34.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/otel/metric</code></td><td>1.41.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/otel/trace</code></td><td>1.34.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>go.opentelemetry.io/otel/trace</code></td><td>1.41.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/crypto</code></td><td>0.30.0</td><td></td><td>Go cryptography extension module that includes SSH and other security-related packages.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>golang.org/x/crypto</code></td><td>0.34.0</td><td></td><td>Go cryptography extension module that includes SSH and other security-related packages.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>golang.org/x/crypto</code></td><td>0.36.0</td><td></td><td>Go cryptography extension module that includes SSH and other security-related packages.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/crypto</code></td><td>0.41.0</td><td></td><td>Go cryptography extension module that includes SSH and other security-related packages.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>golang.org/x/crypto</code></td><td>0.45.0</td><td></td><td>Go cryptography extension module that includes SSH and other security-related packages.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/crypto</code></td><td>0.46.0</td><td></td><td>Go cryptography extension module that includes SSH and other security-related packages.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/crypto</code></td><td>0.47.0</td><td></td><td>Go cryptography extension module that includes SSH and other security-related packages.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/crypto</code></td><td>0.48.0</td><td></td><td>Go cryptography extension module that includes SSH and other security-related packages.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/crypto/hkdf</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>golang.org/x/net</code></td><td>0.37.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/net</code></td><td>0.47.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/net</code></td><td>0.51.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/oauth2</code></td><td>0.27.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/oauth2</code></td><td>0.35.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/sync</code></td><td>0.12.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/sync</code></td><td>0.19.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/sys</code></td><td>0.28.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>golang.org/x/sys</code></td><td>0.30.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>3</td></tr>
+<tr><td><code>golang.org/x/sys</code></td><td>0.31.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/sys</code></td><td>0.38.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/sys</code></td><td>0.40.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/sys</code></td><td>0.41.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/text</code></td><td>0.23.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/text</code></td><td>0.31.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/text</code></td><td>0.34.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/time</code></td><td>0.10.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/time</code></td><td>0.12.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>golang.org/x/time</code></td><td>0.14.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/api</code></td><td>0.224.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/api</code></td><td>0.269.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/genproto</code></td><td>0.0.0-20250303144028-a0af3efb3deb</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/genproto</code></td><td>0.0.0-20260226221140-a57be14db171</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/genproto/googleapis/api</code></td><td>0.0.0-20250303144028-a0af3efb3deb</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/genproto/googleapis/api</code></td><td>0.0.0-20260226221140-a57be14db171</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/genproto/googleapis/rpc</code></td><td>0.0.0-20250227231956-55c901821b1e</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/genproto/googleapis/rpc</code></td><td>0.0.0-20260226221140-a57be14db171</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/grpc</code></td><td>1.71.0</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/grpc</code></td><td>1.79.2</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/protobuf</code></td><td>1.36.11</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>google.golang.org/protobuf</code></td><td>1.36.5</td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>io</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>8</td></tr>
+<tr><td><code>log</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>17</td></tr>
+<tr><td><code>math/big</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>net</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>os</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>15</td></tr>
+<tr><td><code>slices</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+<tr><td><code>strconv</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>strings</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>time</code></td><td></td><td></td><td>Go package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>4</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="panel">
+<h3>Observed CBOM Components: python (6)</h3>
+<div class="table-wrap">
+<table><thead><tr><th>Component</th><th>Version</th><th>Categories</th><th>Meaning</th><th>Why It Matters</th><th>Origin</th><th>Source Files</th></tr></thead><tbody>
+<tr><td><code>asn1tools</code></td><td></td><td></td><td>Python package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>base64</code></td><td></td><td></td><td>Python package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>logging</code></td><td></td><td>KMS_OR_HSM_ASYMMETRIC</td><td>Python package or module observed in code or manifests.</td><td>May indicate managed key, KMS, or HSM usage that needs review for asymmetric key strategy and provider support.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>oqs</code></td><td></td><td></td><td>Python package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+<tr><td><code>pem</code></td><td></td><td></td><td>Python package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>1</td></tr>
+<tr><td><code>sys</code></td><td></td><td></td><td>Python package or module observed in code or manifests.</td><td>Included for traceability because it was observed in the scanned codebase or imported CBOM data.</td><td>observed</td><td>2</td></tr>
+</tbody></table>
+</div>
+</section>
+</section>
+<section>
+<h2>PQC Summary</h2>
+<div class="panel markdown-panel">
+<p>This section groups PQC findings four ways: by technical category, by migration class, by recommended remediation lane, and by file context. The value in each summary table is the count of PQC findings or PQC-positive files that landed in that bucket, as described below.</p>
+<p><strong>Note: PQC-capable status tags</strong><br>Some files will show a color-coded PQC-capable status tag in the file findings table. Those tags are file-level only. They mean the scanner saw explicit PQC or hybrid algorithm names in that file. They do not mean the entire vendor family, platform, or product line is universally PQC-ready.</p>
+<p><strong>Note: Dependency Enrichment</strong><br>Dependency enrichment is the scanner step that turns raw imports, package references, manifest entries, and SDK names into more useful migration signals. Instead of only saying a file contains text that looks cryptographic, it also records which libraries, namespaces, modules, or headers were observed and links them to likely crypto categories such as certificates, JWT signing, TLS, SSH, KMS, or HSM usage.</p>
+<p>In practice, dependency enrichment helps answer questions like: which crypto-related dependencies were seen, how often they were observed, which files referenced them, and whether they point to vendor SDK, PKI, protocol-stack, or application-signing migration work. The <code>Dependency refs</code> metric is the raw observation count produced by this enrichment step.</p>
+<p><strong>Note: PQC complexity ratings</strong><br>The report also assigns each file a PQC migration-complexity rating of <code>low</code>, <code>medium</code>, or <code>high</code>. This is a migration-effort signal, not a vulnerability severity score. In general, files trend higher when they appear to own real signing, certificate, key-exchange, TLS, SSH, KMS, HSM, or vendor-SDK integration behavior. Files trend lower when they are mostly tests, documentation, UI-only references, or secondary mentions. The current thresholds are <code>low &lt; 6</code>, <code>medium = 6 to less than 12</code>, and <code>high &gt;= 12</code>.</p>
+</div>
+<div class="grid">
+<section class="panel">
+<h3>PQC Category Definitions</h3>
+<div class="table-wrap">
+<table><thead><tr><th>Item</th><th>Count</th><th>Meaning</th><th>Why It Matters</th></tr></thead><tbody>
+<tr><td><code>PQC_CAPABLE_ALGORITHM</code></td><td>384</td><td>The file contains explicit post-quantum or hybrid algorithm names such as ML-KEM, ML-DSA, Kyber, Dilithium, Falcon, SLH-DSA, XMSS, or LMS.</td><td>Treat this as a positive implementation signal. It means the file appears to reference PQC-capable primitives directly, but it does not prove the full vendor family or deployment path is already PQC-ready.</td></tr>
+<tr><td><code>CERTIFICATE_USAGE</code></td><td>249</td><td>Certificate, keystore, truststore, or X.509 related handling.</td><td>Certificates and PKI material often require lifecycle, issuance, trust-chain, and deployment planning during PQC migration.</td></tr>
+<tr><td><code>KMS_OR_HSM_ASYMMETRIC</code></td><td>44</td><td>KMS, HSM, PKCS#11, or vendor crypto SDK usage tied to managed keys or asymmetric operations.</td><td>These findings often indicate dependency-driven migration work with external key managers, HSMs, or crypto platforms.</td></tr>
+<tr><td><code>ASYMMETRIC_ALGORITHM</code></td><td>28</td><td>Use of asymmetric algorithms such as RSA or ECC that often drive PQC migration planning.</td><td>These algorithms may need replacement, hybrid support, or compatibility review as quantum-safe options are introduced.</td></tr>
+<tr><td><code>JWT_OR_TOKEN_SIGNING</code></td><td>13</td><td>JWT, token-signing, or application-signing related logic.</td><td>These findings usually point to application-level signing behavior that may require code changes and regression testing.</td></tr>
+<tr><td><code>LEGACY_CRYPTO_HYGIENE</code></td><td>3</td><td>PQC-related classification produced by the scanner.</td><td>Review the underlying files to confirm exact migration scope and ownership.</td></tr>
+<tr><td><code>TLS_CONFIGURATION</code></td><td>3</td><td>TLS, mTLS, SSL, trust, or protocol-stack configuration.</td><td>Transport security settings may need coordinated protocol, certificate, and platform rollout planning.</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="panel">
+<h3>PQC-capable Status</h3>
+<div class="table-wrap">
+<table><thead><tr><th>Item</th><th>Files</th><th>Meaning</th><th>Why It Matters</th></tr></thead><tbody>
+<tr><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">NIST current / selected PQC signal</span></td><td>27</td><td>File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC.</td><td>Treat as the strongest positive PQC-capable signal in this report. It still does not prove the full product, deployment, or certificate path is end-to-end PQC-ready.</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="panel">
+<h3>PQC Migration Class Definitions</h3>
+<div class="table-wrap">
+<table><thead><tr><th>Item</th><th>Count</th><th>Meaning</th><th>Why It Matters</th></tr></thead><tbody>
+<tr><td><code>LOW_RELEVANCE_REFERENCE</code></td><td>480</td><td>Reference-only mention with limited direct implementation ownership.</td><td>Useful for awareness, but usually not a primary migration work item by itself.</td></tr>
+<tr><td><code>DEPENDENCY_DRIVEN</code></td><td>133</td><td>Migration impact is strongly tied to libraries, SDKs, KMS, HSM, or platform dependencies.</td><td>Often starts with inventory, vendor roadmap review, and dependency upgrade planning.</td></tr>
+<tr><td><code>PKI_CERTIFICATE_LIFECYCLE</code></td><td>98</td><td>Certificate lifecycle or PKI management work is likely involved.</td><td>May require changes to issuance, renewal, trust distribution, validation, or certificate operations.</td></tr>
+<tr><td><code>CUSTOM_REFACTOR</code></td><td>10</td><td>Custom cryptographic implementation or wrapper behavior is present.</td><td>Custom crypto usually needs deeper review because migration is less likely to be solved by a simple library upgrade.</td></tr>
+<tr><td><code>APPLICATION_SIGNING</code></td><td>3</td><td>Application-controlled signing or token-signing behavior is present.</td><td>Often requires direct code updates, algorithm replacement decisions, and compatibility testing.</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="panel">
+<h3>PQC Recommended Action Definitions</h3>
+<div class="table-wrap">
+<table><thead><tr><th>Item</th><th>Files</th><th>Meaning</th><th>Why It Matters</th></tr></thead><tbody>
+<tr><td><code>review_pqc_dependency_and_kms</code></td><td>24</td><td>Review dependency, SDK, KMS, or HSM migration impact.</td><td>Focus on vendor libraries, managed key services, hardware-backed crypto, and roadmap dependencies.</td></tr>
+<tr><td><code>reference_only_or_low_priority</code></td><td>7</td><td>Reference-only or low-priority item.</td><td>Useful for context and inventory, but usually not a first-wave remediation target.</td></tr>
+<tr><td><code>review_pqc_application_signing</code></td><td>2</td><td>Review application signing or token-signing logic.</td><td>Focus on JWTs, signatures, verification code paths, and compatibility testing.</td></tr>
+<tr><td><code>review_pqc_certificate_lifecycle</code></td><td>1</td><td>Review certificate lifecycle and PKI operations.</td><td>Focus on issuance, truststores, certificate validation, and deployment coordination.</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="panel">
+<h3>PQC File Context Definitions</h3>
+<div class="table-wrap">
+<table><thead><tr><th>Item</th><th>Files</th><th>Meaning</th><th>Why It Matters</th></tr></thead><tbody>
+<tr><td><code>backend</code></td><td>21</td><td>Back-end implementation code or service logic.</td><td>Usually the strongest signal for direct migration ownership and application change work.</td></tr>
+<tr><td><code>infrastructure_config</code></td><td>7</td><td>Infrastructure, deployment, or configuration material.</td><td>Often important for TLS, mTLS, certificate rollout, or platform coordination work.</td></tr>
+<tr><td><code>docs</code></td><td>6</td><td>Documentation or readme-style reference material.</td><td>Useful for awareness and inventory, but often not the primary implementation target.</td></tr>
+</tbody></table>
+</div>
+</section>
+</div>
+</section>
+<section>
+<h2>File Findings</h2>
+<div class="table-wrap file-findings-wrap">
+<table class="file-findings-table"><thead><tr><th>Path</th><th>Domains</th><th>Layer</th><th>Context</th><th>Overall</th><th>PII</th><th>PQC</th><th>Deps</th><th>Recommended Action</th><th>Notes</th></tr></thead><tbody>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\aws_kms\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>17</td><td>13</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=2, KMS_OR_HSM_ASYMMETRIC=3, PQC_CAPABLE_ALGORITHM=12 | Deps: context, crypto/x509/pkix, encoding/asn1, encoding/base64 | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\circl\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>6</td><td>12</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=3, PQC_CAPABLE_ALGORITHM=3 | Deps: crypto, crypto/rand, crypto/x509/pkix, encoding/asn1 | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\gcp_kms\go.mod</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>data_access</td><td>infrastructure_config</td><td><span class="badge badge-high">high</span></td><td>0</td><td>4</td><td>33</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=1, KMS_OR_HSM_ASYMMETRIC=2, PQC_CAPABLE_ALGORITHM=1 | Deps: cloud.google.com/go, cloud.google.com/go/auth, cloud.google.com/go/auth/oauth2adapt, cloud.google.com/go/compute/metadata | PQC findings include TLS or certificate configuration that may require coordinated PKI and deployment planning.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\gcp_kms\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>17</td><td>11</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=2, KMS_OR_HSM_ASYMMETRIC=9, PQC_CAPABLE_ALGORITHM=6 | Deps: cloud.google.com/go/kms/apiv1, cloud.google.com/go/kms/apiv1/kmspb, context, crypto/x509/pkix | Dependency enrichment found 3 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\seed_only\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>5</td><td>9</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=2, PQC_CAPABLE_ALGORITHM=3 | Deps: crypto, crypto/rand, encoding/base64, flag</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\std_go\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>15</td><td>11</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=4, PQC_CAPABLE_ALGORITHM=11 | Deps: crypto, crypto/mldsa, crypto/sha3, crypto/x509/pkix | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\vault\go.mod</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>data_access</td><td>infrastructure_config</td><td><span class="badge badge-high">high</span></td><td>0</td><td>4</td><td>20</td><td>review_pqc_application_signing</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: JWT_OR_TOKEN_SIGNING=1, KMS_OR_HSM_ASYMMETRIC=2, PQC_CAPABLE_ALGORITHM=1 | Deps: filippo.io/mldsa, github.com/cenkalti/backoff/v4, github.com/go-jose/go-jose/v4, github.com/hashicorp/errwrap | PQC findings include TLS or certificate configuration that may require coordinated PKI and deployment planning.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\vault\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>11</td><td>11</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=3, KMS_OR_HSM_ASYMMETRIC=3, PQC_CAPABLE_ALGORITHM=5 | Deps: crypto/x509/pkix, encoding/asn1, encoding/base64, encoding/pem | Dependency enrichment found 2 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\default\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>9</td><td>8</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=5, PQC_CAPABLE_ALGORITHM=4 | Deps: crypto/mlkem, crypto/x509/pkix, encoding/asn1, encoding/base64 | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\draft-ietf-lamps-cms-kyber-13\baseline\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>27</td><td>22</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: ASYMMETRIC_ALGORITHM=2, CERTIFICATE_USAGE=21, KMS_OR_HSM_ASYMMETRIC=1, LEGACY_CRYPTO_HYGIENE=1, PQC_CAPABLE_ALGORITHM=2 | Deps: bytes, crypto/aes, crypto/cipher, crypto/rand | Dependency enrichment found 2 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\draft-ietf-lamps-cms-kyber-13\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>28</td><td>23</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: ASYMMETRIC_ALGORITHM=2, CERTIFICATE_USAGE=21, KMS_OR_HSM_ASYMMETRIC=1, LEGACY_CRYPTO_HYGIENE=1, PQC_CAPABLE_ALGORITHM=3 | Deps: bytes, crypto/aes, crypto/cipher, crypto/mlkem | Dependency enrichment found 2 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\envoy\envoy_1.yaml</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>infrastructure_config</td><td><span class="badge badge-high">high</span></td><td>0</td><td>4</td><td>0</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=3, PQC_CAPABLE_ALGORITHM=1 | PQC findings include TLS or certificate configuration that may require coordinated PKI and deployment planning.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\gcp_kms\go.mod</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>data_access</td><td>infrastructure_config</td><td><span class="badge badge-high">high</span></td><td>0</td><td>4</td><td>34</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=1, KMS_OR_HSM_ASYMMETRIC=2, PQC_CAPABLE_ALGORITHM=1 | Deps: cloud.google.com/go, cloud.google.com/go/auth, cloud.google.com/go/auth/oauth2adapt, cloud.google.com/go/compute/metadata | PQC findings include TLS or certificate configuration that may require coordinated PKI and deployment planning.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\gcp_kms\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>13</td><td>15</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=2, KMS_OR_HSM_ASYMMETRIC=9, PQC_CAPABLE_ALGORITHM=2 | Deps: cloud.google.com/go/kms/apiv1, cloud.google.com/go/kms/apiv1/kmspb, context, crypto/mlkem | Dependency enrichment found 3 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\issue_cert\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>22</td><td>14</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: ASYMMETRIC_ALGORITHM=2, CERTIFICATE_USAGE=15, KMS_OR_HSM_ASYMMETRIC=1, PQC_CAPABLE_ALGORITHM=4 | Deps: crypto/mlkem, crypto/rand, crypto/rsa, crypto/x509 | Dependency enrichment found 2 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\openssl_parse\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>24</td><td>9</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=10, PQC_CAPABLE_ALGORITHM=14 | Deps: bytes, crypto/mlkem, crypto/x509/pkix, encoding/asn1 | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\python\from_pem.py</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>22</td><td>6</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=6, KMS_OR_HSM_ASYMMETRIC=6, PQC_CAPABLE_ALGORITHM=10 | Deps: asn1tools, base64, logging, oqs | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\rfc9629\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>30</td><td>22</td><td>review_pqc_application_signing</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: ASYMMETRIC_ALGORITHM=2, CERTIFICATE_USAGE=21, JWT_OR_TOKEN_SIGNING=2, KMS_OR_HSM_ASYMMETRIC=1, LEGACY_CRYPTO_HYGIENE=1, PQC_CAPABLE_ALGORITHM=3 | Deps: bytes, crypto/aes, crypto/cipher, crypto/mlkem | Dependency enrichment found 2 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\tpm\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>10</td><td>15</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=3, PQC_CAPABLE_ALGORITHM=7 | Deps: crypto/mlkem, crypto/x509/pkix, encoding/asn1, encoding/base64 | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\slhdsa\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>11</td><td>11</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=3, PQC_CAPABLE_ALGORITHM=8 | Deps: crypto, crypto/rand, crypto/x509/pkix, encoding/asn1 | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\tpm\mldsa\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>data_access</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>17</td><td>16</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=1, PQC_CAPABLE_ALGORITHM=16 | Deps: crypto/sha3, crypto/x509/pkix, encoding/asn1, encoding/base64 | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\tpm\mlkem\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-high">high</span></td><td>0</td><td>8</td><td>14</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: ASYMMETRIC_ALGORITHM=2, CERTIFICATE_USAGE=1, PQC_CAPABLE_ALGORITHM=5 | Deps: crypto/mlkem, crypto/x509/pkix, encoding/asn1, encoding/base64 | Dependency enrichment found 1 crypto-relevant dependency or source-marker references.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\aws_kms\go.mod</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend_with_data_access</td><td>infrastructure_config</td><td><span class="badge badge-medium">medium</span></td><td>0</td><td>1</td><td>16</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: PQC_CAPABLE_ALGORITHM=1 | Deps: filippo.io/mldsa, github.com/aws/aws-sdk-go-v2, github.com/aws/aws-sdk-go-v2/config, github.com/aws/aws-sdk-go-v2/credentials | PQC findings include TLS or certificate configuration that may require coordinated PKI and deployment planning.</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\circl\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-medium">medium</span></td><td>0</td><td>1</td><td>6</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: PQC_CAPABLE_ALGORITHM=1 | Deps: crypto/rand, encoding/asn1, encoding/hex, fmt</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\python\to_pem.py</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-medium">medium</span></td><td>0</td><td>9</td><td>4</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: CERTIFICATE_USAGE=4, PQC_CAPABLE_ALGORITHM=5 | Deps: asn1tools, base64, oqs, sys</td></tr>
+<tr><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\rfc9629\go.mod</code></td><td>pqc</td><td>data_access</td><td>infrastructure_config</td><td><span class="badge badge-medium">medium</span></td><td>0</td><td>1</td><td>3</td><td>review_pqc_certificate_lifecycle</td><td>PQC: CERTIFICATE_USAGE=1 | Deps: github.com/google/certificate-transparency-go, github.com/smallstep/certinfo, golang.org/x/crypto | PQC findings include TLS or certificate configuration that may require coordinated PKI and deployment planning.</td></tr>
+<tr><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\rfc9629\README.md</code></td><td>pqc</td><td>backend</td><td>docs</td><td><span class="badge badge-medium">medium</span></td><td>0</td><td>20</td><td>0</td><td>reference_only_or_low_priority</td><td>PQC: ASYMMETRIC_ALGORITHM=8, CERTIFICATE_USAGE=7, JWT_OR_TOKEN_SIGNING=2, PQC_CAPABLE_ALGORITHM=3</td></tr>
+<tr><td><code>C:\Users\t0185905\git\pqc_scratchpad\README.md</code></td><td>pqc</td><td>data_access</td><td>docs</td><td><span class="badge badge-medium">medium</span></td><td>0</td><td>305</td><td>0</td><td>reference_only_or_low_priority</td><td>PQC: CERTIFICATE_USAGE=85, JWT_OR_TOKEN_SIGNING=6, KMS_OR_HSM_ASYMMETRIC=3, PQC_CAPABLE_ALGORITHM=208, TLS_CONFIGURATION=3</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\tpm\go.mod</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>data_access</td><td>infrastructure_config</td><td><span class="badge badge-medium">medium</span></td><td>0</td><td>1</td><td>4</td><td>review_pqc_dependency_and_kms</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: PQC_CAPABLE_ALGORITHM=1 | Deps: filippo.io/mldsa, github.com/google/go-tpm, github.com/google/go-tpm-tools, golang.org/x/sys | PQC findings include TLS or certificate configuration that may require coordinated PKI and deployment planning.</td></tr>
+<tr><td><code>C:\Users\t0185905\git\pqc_scratchpad\mldsa\std_go\README.md</code></td><td>pqc</td><td>unknown</td><td>docs</td><td><span class="badge badge-low">low</span></td><td>0</td><td>16</td><td>0</td><td>reference_only_or_low_priority</td><td>PQC: ASYMMETRIC_ALGORITHM=1, CERTIFICATE_USAGE=6, PQC_CAPABLE_ALGORITHM=9</td></tr>
+<tr><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\draft-ietf-lamps-cms-kyber-13\README.md</code></td><td>pqc</td><td>unknown</td><td>docs</td><td><span class="badge badge-low">low</span></td><td>0</td><td>8</td><td>0</td><td>reference_only_or_low_priority</td><td>PQC: CERTIFICATE_USAGE=2, PQC_CAPABLE_ALGORITHM=6</td></tr>
+<tr><td><code>C:\Users\t0185905\git\pqc_scratchpad\mlkem\issue_cert\README.md</code></td><td>pqc</td><td>unknown</td><td>docs</td><td><span class="badge badge-low">low</span></td><td>0</td><td>31</td><td>0</td><td>reference_only_or_low_priority</td><td>PQC: ASYMMETRIC_ALGORITHM=9, CERTIFICATE_USAGE=14, PQC_CAPABLE_ALGORITHM=8</td></tr>
+<tr class="pqc-capable-row pqc-capable-row-nist_current"><td><code>C:\Users\t0185905\git\pqc_scratchpad\tpm\getcap\main.go</code><br><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span></td><td>pqc</td><td>backend</td><td>backend</td><td><span class="badge badge-low">low</span></td><td>0</td><td>3</td><td>10</td><td>reference_only_or_low_priority</td><td><span class="pqc-capable-tag pqc-capable-tag-nist_current">PQC-current</span> | File contains current or selected NIST-aligned PQC names such as ML-KEM, ML-DSA, SLH-DSA, FN-DSA, or HQC. | PQC: PQC_CAPABLE_ALGORITHM=3 | Deps: flag, fmt, github.com/google/go-tpm/tpm2, github.com/google/go-tpm/tpm2/transport</td></tr>
+<tr><td><code>C:\Users\t0185905\git\pqc_scratchpad\tpm\README.md</code></td><td>pqc</td><td>data_access</td><td>docs</td><td><span class="badge badge-low">low</span></td><td>0</td><td>20</td><td>0</td><td>reference_only_or_low_priority</td><td>PQC: JWT_OR_TOKEN_SIGNING=2, KMS_OR_HSM_ASYMMETRIC=1, PQC_CAPABLE_ALGORITHM=17</td></tr>
+</tbody></table>
+</div>
+</section>
+</main>
+</body>
+</html>
