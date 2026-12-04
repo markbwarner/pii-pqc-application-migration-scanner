@@ -22,6 +22,10 @@ def render_console_report(
     lines.append(f"Scan domains: {', '.join(report.scan_domains)}")
     lines.append(f"Files scanned: {report.files_scanned}")
     lines.append(f"Files with findings: {report.files_with_findings}")
+    if report.php_deployment_inventory.get("total_clues"):
+        lines.append(f"PHP deployment clues: {report.php_deployment_inventory['total_clues']} (configuration evidence; verify deployed runtime)")
+        for clue in report.php_deployment_inventory["findings"]:
+            lines.append(f"  - {clue['type']}: {clue['value']} ({clue['path']}:{clue['line_number']})")
     if "pqc" in report.scan_domains:
         lines.append(f"Dependency references: {report.dependency_reference_total}")
         if report.imported_cbom_component_total:
@@ -252,6 +256,7 @@ def _serialize_report(report: ScanReport, include_file_reports: bool = False) ->
         "scan_domains": report.scan_domains,
         "files_scanned": report.files_scanned,
         "files_with_findings": report.files_with_findings,
+        "php_deployment_inventory": report.php_deployment_inventory,
         "executive_summary": _build_executive_summary(report),
         "ai_summary": {
             "provider": report.ai_summary.provider,

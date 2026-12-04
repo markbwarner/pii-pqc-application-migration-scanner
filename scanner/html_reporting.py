@@ -243,6 +243,14 @@ def write_html_report(report: ScanReport, output_path: Path) -> None:
     output_path.write_text(builder(report), encoding="utf-8")
 
 
+def _render_php_inventory(report: ScanReport) -> str:
+    inventory = report.php_deployment_inventory
+    if not inventory.get("total_clues"):
+        return ""
+    rows = [f"<tr><td>{escape(item['type'])}</td><td><code>{escape(item['value'])}</code></td><td>{escape(item['path'])}</td><td>{item['line_number']}</td></tr>" for item in inventory["findings"]]
+    return '<section><h2>PHP Deployment Inventory</h2><p>Configuration clues only; verify deployed versions, web exposure, and vendor security backports. Counts are independent of PII and PQC findings.</p>' + _render_simple_table('Observed PHP deployment clues', ['Type', 'Declared value', 'Source file', 'Line'], rows) + '</section>'
+
+
 def _build_pii_html_report(report: ScanReport) -> str:
     title = "PII Migration Scanner Report"
     pii_file_reports = [file_report for file_report in report.file_reports if file_report.pii_matches]
@@ -264,6 +272,7 @@ def _build_pii_html_report(report: ScanReport) -> str:
         _render_pii_top_stats(report, pii_file_reports),
         _render_pii_metric_legend(report, pii_file_reports),
         _render_pii_planning_summary(report, pii_file_reports),
+        _render_php_inventory(report),
         _render_pii_tables_summary(report),
         _render_pii_file_report_table(pii_file_reports),
         "</main>",
@@ -294,6 +303,7 @@ def _build_html_report(report: ScanReport) -> str:
         _render_top_stats(report),
         _render_metric_legend(report),
         _render_dependency_summary(report),
+        _render_php_inventory(report),
     ]
     if report.ai_summary:
         sections.append(_render_ai_summary(report))
